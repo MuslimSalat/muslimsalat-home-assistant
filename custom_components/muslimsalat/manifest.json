@@ -1,6 +1,7 @@
 {
   "domain": "muslimsalat",
   "name": "MuslimSalat Prayer Times",
+  "categories": ["productivity_information", "local_services"],
   "codeowners": ["@iBasit"],
   "config_flow": true,
   "dependencies": ["http", "media_source"],
