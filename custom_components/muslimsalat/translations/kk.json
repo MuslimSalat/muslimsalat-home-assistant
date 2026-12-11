@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Таң"
+      },
+      "sunrise": {
+        "name": "Күннің шығуы"
+      },
+      "dhuhr": {
+        "name": "Бесін"
+      },
+      "asr": {
+        "name": "Екінті"
+      },
+      "maghrib": {
+        "name": "Ақшам"
+      },
+      "isha": {
+        "name": "Құптан"
+      },
+      "iftar": {
+        "name": "Ауызашар"
+      },
+      "next_prayer": {
+        "name": "Келесі намаз"
+      },
+      "qibla": {
+        "name": "Құбыла"
+      },
+      "timetable": {
+        "name": "Кесте"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Таң",
+          "dhuhr": "Бесін",
+          "jumuah": "Жұма",
+          "asr": "Екінті",
+          "maghrib": "Ақшам",
+          "isha": "Құптан"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Рамазан"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Таң",
+              "sunrise": "Күннің шығуы",
+              "dhuhr": "Бесін",
+              "asr": "Екінті",
+              "maghrib": "Ақшам",
+              "isha": "Құптан"
+            }
+          }
+        }
+      }
+    }
+  }
+}

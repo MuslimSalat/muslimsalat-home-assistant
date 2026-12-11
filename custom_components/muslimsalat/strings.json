@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MuslimSalat prayer times",
+        "description": "Prayer times from your local mosque's own timetable where MuslimSalat knows it (for example Regent's Park Mosque in London), otherwise the usual method in your country.\n\nYou need your own free MuslimSalat API key: get one at {keys_url}",
+        "data": {
+          "api_key": "API key",
+          "location_mode": "Place",
+          "method": "Calculation method",
+          "asr": "Asr"
+        },
+        "data_description": {
+          "api_key": "Your free key from the Global Quran keys page (choose MuslimSalat).",
+          "location_mode": "Use your Home Assistant home location, or type a city.",
+          "method": "Leave on Automatic to use the local mosque's timetable. Choosing a method replaces it.",
+          "asr": "Leave on Automatic to follow the local mosque."
+        }
+      },
+      "city": {
+        "title": "Choose a city",
+        "description": "Type a city (\"London\", \"Karachi, Pakistan\"), a postcode or a position as latitude,longitude.",
+        "data": {
+          "place": "City"
+        },
+        "data_description": {
+          "place": "MuslimSalat looks it up and uses the local mosque's timetable there if it knows one."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New MuslimSalat API key",
+        "description": "MuslimSalat did not accept the key for {title}. Prayer times keep coming from the saved timetable meanwhile. Get a new key at {keys_url}",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Your free key from the Global Quran keys page (choose MuslimSalat)."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the place",
+        "data": {
+          "location_mode": "Place",
+          "place": "City"
+        },
+        "data_description": {
+          "location_mode": "Use your Home Assistant home location, or type a city.",
+          "place": "Only used when you chose a city."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach MuslimSalat. Check the internet connection and try again.",
+      "invalid_auth": "MuslimSalat did not accept this API key.",
+      "invalid_key_format": "That does not look like an API key: it has letters, digits, _ or - and is at least 8 long.",
+      "no_home_location": "Your home location is not set in Home Assistant. Set it under Settings > System > General, or choose a city.",
+      "place_not_found": "MuslimSalat could not find that place. Try another spelling, or add the country.",
+      "place_required": "Type a city.",
+      "unknown": "Something unexpected went wrong. See the logs."
+    },
+    "abort": {
+      "already_configured": "This place is already set up.",
+      "reauth_successful": "The new key works.",
+      "reconfigure_successful": "The place is changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Timetable",
+        "description": "Times now come from: {timetable}.\n\nAutomatic uses the local mosque's timetable; choosing a method or an Asr replaces it.",
+        "data": {
+          "method": "Calculation method",
+          "asr": "Asr",
+          "hijri_adjustment": "Hijri date adjustment (days)"
+        },
+        "data_description": {
+          "method": "Automatic: my local mosque, or a method that replaces its timetable.",
+          "asr": "Automatic follows the local mosque. Standard is Shafi'i, Maliki and Hanbali.",
+          "hijri_adjustment": "Moves the Hijri date (and so Ramadan) by up to two days, for a local moon sighting."
+        }
+      }
+    }
+  },
+  "selector": {
+    "location_mode": {
+      "options": {
+        "home": "My home location",
+        "city": "A city"
+      }
+    },
+    "asr": {
+      "options": {
+        "auto": "Automatic: as my local mosque",
+        "shafi": "Standard (Shafi'i, Maliki, Hanbali)",
+        "hanafi": "Hanafi"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadan",
+        "state_attributes": {
+          "day": { "name": "Day of Ramadan" },
+          "imsak": { "name": "Imsak" },
+          "iftar": { "name": "Iftar" }
+        }
+      }
+    },
+    "event": {
+      "prayer": {
+        "name": "Prayer",
+        "state_attributes": {
+          "event_type": {
+            "name": "Moment",
+            "state": {
+              "imsak": "Imsak",
+              "fajr": "Fajr",
+              "sunrise": "Sunrise",
+              "dhuhr": "Dhuhr",
+              "asr": "Asr",
+              "maghrib": "Maghrib",
+              "isha": "Isha"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "imsak": { "name": "Imsak" },
+      "fajr": { "name": "Fajr" },
+      "sunrise": { "name": "Sunrise" },
+      "dhuhr": { "name": "Dhuhr" },
+      "asr": { "name": "Asr" },
+      "maghrib": { "name": "Maghrib" },
+      "isha": { "name": "Isha" },
+      "iftar": { "name": "Iftar" },
+      "next_prayer": { "name": "Next prayer" },
+      "next_prayer_name": {
+        "name": "Next prayer name",
+        "state": {
+          "fajr": "Fajr",
+          "dhuhr": "Dhuhr",
+          "jumuah": "Jumuah",
+          "asr": "Asr",
+          "maghrib": "Maghrib",
+          "isha": "Isha"
+        }
+      },
+      "hijri_date": { "name": "Hijri date" },
+      "qibla": { "name": "Qibla" },
+      "timetable": { "name": "Timetable" },
+      "last_update": { "name": "Last update" }
+    }
+  },
+  "exceptions": {
+    "no_times": {
+      "message": "MuslimSalat sent no prayer times for this place."
+    },
+    "invalid_auth": {
+      "message": "MuslimSalat did not accept the API key."
+    },
+    "cannot_connect": {
+      "message": "Could not reach MuslimSalat and no saved timetable covers today: {error}"
+    },
+    "place_not_found": {
+      "message": "MuslimSalat could not find this place: {error}"
+    }
+  },
+  "issues": {
+    "offline": {
+      "title": "MuslimSalat timetable for {title} is running out",
+      "description": "Home Assistant could not reach MuslimSalat for a while, so prayer times come from the saved timetable, which covers {days} more day(s). Check the internet connection; this goes away by itself once MuslimSalat is reachable again."
+    }
+  }
+}

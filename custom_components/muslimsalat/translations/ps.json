@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "سهار"
+      },
+      "sunrise": {
+        "name": "لمر ختل"
+      },
+      "dhuhr": {
+        "name": "ماسپښين"
+      },
+      "asr": {
+        "name": "مازديګر"
+      },
+      "maghrib": {
+        "name": "ماښام"
+      },
+      "isha": {
+        "name": "ماسخوتن"
+      },
+      "iftar": {
+        "name": "روژه ماتی"
+      },
+      "next_prayer": {
+        "name": "راتلونکی لمونځ"
+      },
+      "qibla": {
+        "name": "قبله"
+      },
+      "timetable": {
+        "name": "مهالوېش"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "سهار",
+          "dhuhr": "ماسپښين",
+          "jumuah": "جمعه",
+          "asr": "مازديګر",
+          "maghrib": "ماښام",
+          "isha": "ماسخوتن"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "رمضان"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "سهار",
+              "sunrise": "لمر ختل",
+              "dhuhr": "ماسپښين",
+              "asr": "مازديګر",
+              "maghrib": "ماښام",
+              "isha": "ماسخوتن"
+            }
+          }
+        }
+      }
+    }
+  }
+}

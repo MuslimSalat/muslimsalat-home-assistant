@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "بەیانی"
+      },
+      "sunrise": {
+        "name": "خۆرهەڵاتن"
+      },
+      "dhuhr": {
+        "name": "نیوەڕۆ"
+      },
+      "asr": {
+        "name": "عەسر"
+      },
+      "maghrib": {
+        "name": "ئێوارە"
+      },
+      "isha": {
+        "name": "خەوتنان"
+      },
+      "iftar": {
+        "name": "بەربانگ"
+      },
+      "next_prayer": {
+        "name": "نوێژی داهاتوو"
+      },
+      "qibla": {
+        "name": "قیبلە"
+      },
+      "timetable": {
+        "name": "خشتە"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "بەیانی",
+          "dhuhr": "نیوەڕۆ",
+          "jumuah": "هەینی",
+          "asr": "عەسر",
+          "maghrib": "ئێوارە",
+          "isha": "خەوتنان"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "ڕەمەزان"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "بەیانی",
+              "sunrise": "خۆرهەڵاتن",
+              "dhuhr": "نیوەڕۆ",
+              "asr": "عەسر",
+              "maghrib": "ئێوارە",
+              "isha": "خەوتنان"
+            }
+          }
+        }
+      }
+    }
+  }
+}

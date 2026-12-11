@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Àsùbá"
+      },
+      "sunrise": {
+        "name": "Ìlà oòrùn"
+      },
+      "dhuhr": {
+        "name": "Àìlá"
+      },
+      "asr": {
+        "name": "Àsárì"
+      },
+      "maghrib": {
+        "name": "Mọ̀gárìbì"
+      },
+      "isha": {
+        "name": "Ìṣáì"
+      },
+      "iftar": {
+        "name": "Ìṣínu"
+      },
+      "next_prayer": {
+        "name": "Ìrun tó kàn"
+      },
+      "qibla": {
+        "name": "Qibla"
+      },
+      "timetable": {
+        "name": "Ètò àsìkò"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Àsùbá",
+          "dhuhr": "Àìlá",
+          "jumuah": "Jímọ̀h",
+          "asr": "Àsárì",
+          "maghrib": "Mọ̀gárìbì",
+          "isha": "Ìṣáì"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Àsùbá",
+              "sunrise": "Ìlà oòrùn",
+              "dhuhr": "Àìlá",
+              "asr": "Àsárì",
+              "maghrib": "Mọ̀gárìbì",
+              "isha": "Ìṣáì"
+            }
+          }
+        }
+      }
+    }
+  }
+}

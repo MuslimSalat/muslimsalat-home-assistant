@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Sabah"
+      },
+      "sunrise": {
+        "name": "Izlazak sunca"
+      },
+      "dhuhr": {
+        "name": "Podne"
+      },
+      "asr": {
+        "name": "Ikindija"
+      },
+      "maghrib": {
+        "name": "Akšam"
+      },
+      "isha": {
+        "name": "Jacija"
+      },
+      "iftar": {
+        "name": "Iftar"
+      },
+      "next_prayer": {
+        "name": "Sljedeći namaz"
+      },
+      "qibla": {
+        "name": "Kibla"
+      },
+      "timetable": {
+        "name": "Vaktija"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Sabah",
+          "dhuhr": "Podne",
+          "jumuah": "Džuma",
+          "asr": "Ikindija",
+          "maghrib": "Akšam",
+          "isha": "Jacija"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramazan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Sabah",
+              "sunrise": "Izlazak sunca",
+              "dhuhr": "Podne",
+              "asr": "Ikindija",
+              "maghrib": "Akšam",
+              "isha": "Jacija"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Asuba"
+      },
+      "sunrise": {
+        "name": "Fitowar rana"
+      },
+      "dhuhr": {
+        "name": "Azahar"
+      },
+      "asr": {
+        "name": "La'asar"
+      },
+      "maghrib": {
+        "name": "Magariba"
+      },
+      "isha": {
+        "name": "Isha"
+      },
+      "iftar": {
+        "name": "Buɗa baki"
+      },
+      "next_prayer": {
+        "name": "Salla ta gaba"
+      },
+      "qibla": {
+        "name": "Alƙibla"
+      },
+      "timetable": {
+        "name": "Jadawali"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Asuba",
+          "dhuhr": "Azahar",
+          "jumuah": "Juma'a",
+          "asr": "La'asar",
+          "maghrib": "Magariba",
+          "isha": "Isha"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Asuba",
+              "sunrise": "Fitowar rana",
+              "dhuhr": "Azahar",
+              "asr": "La'asar",
+              "maghrib": "Magariba",
+              "isha": "Isha"
+            }
+          }
+        }
+      }
+    }
+  }
+}

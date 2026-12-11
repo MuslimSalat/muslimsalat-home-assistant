@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Бомдод"
+      },
+      "sunrise": {
+        "name": "Тулӯи офтоб"
+      },
+      "dhuhr": {
+        "name": "Пешин"
+      },
+      "asr": {
+        "name": "Аср"
+      },
+      "maghrib": {
+        "name": "Шом"
+      },
+      "isha": {
+        "name": "Хуфтан"
+      },
+      "iftar": {
+        "name": "Ифтор"
+      },
+      "next_prayer": {
+        "name": "Намози оянда"
+      },
+      "qibla": {
+        "name": "Қибла"
+      },
+      "timetable": {
+        "name": "Ҷадвал"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Бомдод",
+          "dhuhr": "Пешин",
+          "jumuah": "Ҷумъа",
+          "asr": "Аср",
+          "maghrib": "Шом",
+          "isha": "Хуфтан"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Рамазон"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Бомдод",
+              "sunrise": "Тулӯи офтоб",
+              "dhuhr": "Пешин",
+              "asr": "Аср",
+              "maghrib": "Шом",
+              "isha": "Хуфтан"
+            }
+          }
+        }
+      }
+    }
+  }
+}

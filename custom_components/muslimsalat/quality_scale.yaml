@@ -1,0 +1,78 @@
+# Self-assessment against the Home Assistant integration quality scale.
+# https://developers.home-assistant.io/docs/core/integration-quality-scale/
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration registers no actions.
+  appropriate-polling: done  # monthly timetable twice a day; entities update at each prayer from the cache
+  brands: done  # brand/ folder (Home Assistant 2026.3 and later)
+  common-modules: done  # coordinator.py, entity.py
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency: done  # no requirements; aiohttp from Home Assistant
+  docs-actions:
+    status: exempt
+    comment: No actions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: No actions.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done  # unavailable only when no cached day covers today
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done  # over 95%, enforced in CI
+
+  # Gold
+  devices: done  # one service device per place
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: A cloud service; nothing to discover.
+  discovery-update-info:
+    status: exempt
+    comment: A cloud service; nothing to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: A service, not devices.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One device per configured place.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: One device per configured place, removed with it.
+
+  # Platinum
+  async-dependency: done
+  inject-websession: done
+  strict-typing: todo

@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Fajr"
+      },
+      "sunrise": {
+        "name": "Lever du soleil"
+      },
+      "dhuhr": {
+        "name": "Dhuhr"
+      },
+      "asr": {
+        "name": "Asr"
+      },
+      "maghrib": {
+        "name": "Maghrib"
+      },
+      "isha": {
+        "name": "Icha"
+      },
+      "iftar": {
+        "name": "Iftar"
+      },
+      "next_prayer": {
+        "name": "Prochaine prière"
+      },
+      "qibla": {
+        "name": "Qibla"
+      },
+      "timetable": {
+        "name": "Calendrier"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Fajr",
+          "dhuhr": "Dhuhr",
+          "jumuah": "Joumoua",
+          "asr": "Asr",
+          "maghrib": "Maghrib",
+          "isha": "Icha"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Fajr",
+              "sunrise": "Lever du soleil",
+              "dhuhr": "Dhuhr",
+              "asr": "Asr",
+              "maghrib": "Maghrib",
+              "isha": "Icha"
+            }
+          }
+        }
+      }
+    }
+  }
+}

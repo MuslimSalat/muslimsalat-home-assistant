@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "ஃபஜ்ர்"
+      },
+      "sunrise": {
+        "name": "சூரிய உதயம்"
+      },
+      "dhuhr": {
+        "name": "ளுஹர்"
+      },
+      "asr": {
+        "name": "அஸர்"
+      },
+      "maghrib": {
+        "name": "மஃரிப்"
+      },
+      "isha": {
+        "name": "இஷா"
+      },
+      "iftar": {
+        "name": "இஃப்தார்"
+      },
+      "next_prayer": {
+        "name": "அடுத்த தொழுகை"
+      },
+      "qibla": {
+        "name": "கிப்லா"
+      },
+      "timetable": {
+        "name": "நேர அட்டவணை"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "ஃபஜ்ர்",
+          "dhuhr": "ளுஹர்",
+          "jumuah": "ஜும்ஆ",
+          "asr": "அஸர்",
+          "maghrib": "மஃரிப்",
+          "isha": "இஷா"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "ரமலான்"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "ஃபஜ்ர்",
+              "sunrise": "சூரிய உதயம்",
+              "dhuhr": "ளுஹர்",
+              "asr": "அஸர்",
+              "maghrib": "மஃரிப்",
+              "isha": "இஷா"
+            }
+          }
+        }
+      }
+    }
+  }
+}

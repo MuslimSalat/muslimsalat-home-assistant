@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Alfajiri"
+      },
+      "sunrise": {
+        "name": "Macheo"
+      },
+      "dhuhr": {
+        "name": "Adhuhuri"
+      },
+      "asr": {
+        "name": "Alasiri"
+      },
+      "maghrib": {
+        "name": "Magharibi"
+      },
+      "isha": {
+        "name": "Isha"
+      },
+      "iftar": {
+        "name": "Futari"
+      },
+      "next_prayer": {
+        "name": "Swala inayofuata"
+      },
+      "qibla": {
+        "name": "Kibla"
+      },
+      "timetable": {
+        "name": "Ratiba"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Alfajiri",
+          "dhuhr": "Adhuhuri",
+          "jumuah": "Ijumaa",
+          "asr": "Alasiri",
+          "maghrib": "Magharibi",
+          "isha": "Isha"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadhani"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Alfajiri",
+              "sunrise": "Macheo",
+              "dhuhr": "Adhuhuri",
+              "asr": "Alasiri",
+              "maghrib": "Magharibi",
+              "isha": "Isha"
+            }
+          }
+        }
+      }
+    }
+  }
+}

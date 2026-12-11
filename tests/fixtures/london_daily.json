@@ -1,0 +1,41 @@
+{
+ "title": "",
+ "query": "London",
+ "for": "daily",
+ "method": 5,
+ "prayer_method_name": "Regent's Park Mosque (London Central Mosque)",
+ "daylight": "0",
+ "timezone": "0",
+ "sealevel": "25",
+ "link": "http://muslimsalat.com/London",
+ "qibla_direction": "118.99",
+ "latitude": "51.508129",
+ "longitude": "-0.128005",
+ "address": "London, UK",
+ "city": "London",
+ "state": "",
+ "postal_code": "",
+ "country": "UK",
+ "country_code": "GB",
+ "items": [
+  {
+   "date_for": "2026-12-11",
+   "fajr": "6:11 am",
+   "shurooq": "7:53 am",
+   "dhuhr": "11:59 am",
+   "asr": "1:37 pm",
+   "maghrib": "3:54 pm",
+   "isha": "5:31 pm",
+   "asr_hanafi": "2:07 pm",
+   "hijri_date": "1448-07-02",
+   "imsak": "6:11 am",
+   "iftar": "3:54 pm"
+  }
+ ],
+ "status_valid": 1,
+ "status_code": 1,
+ "status_description": "Success.",
+ "prayer_method_id": "regents-park",
+ "timezone_name": "Europe/London",
+ "hijri": "1448-07-02"
+}

@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "晨礼"
+      },
+      "sunrise": {
+        "name": "日出"
+      },
+      "dhuhr": {
+        "name": "晌礼"
+      },
+      "asr": {
+        "name": "晡礼"
+      },
+      "maghrib": {
+        "name": "昏礼"
+      },
+      "isha": {
+        "name": "宵礼"
+      },
+      "iftar": {
+        "name": "开斋"
+      },
+      "next_prayer": {
+        "name": "下一次礼拜"
+      },
+      "qibla": {
+        "name": "朝向"
+      },
+      "timetable": {
+        "name": "时间表"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "晨礼",
+          "dhuhr": "晌礼",
+          "jumuah": "主麻",
+          "asr": "晡礼",
+          "maghrib": "昏礼",
+          "isha": "宵礼"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "斋月"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "晨礼",
+              "sunrise": "日出",
+              "dhuhr": "晌礼",
+              "asr": "晡礼",
+              "maghrib": "昏礼",
+              "isha": "宵礼"
+            }
+          }
+        }
+      }
+    }
+  }
+}

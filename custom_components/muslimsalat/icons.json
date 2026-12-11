@@ -1,0 +1,26 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "ramadan": { "default": "mdi:moon-waxing-crescent" }
+    },
+    "event": {
+      "prayer": { "default": "mdi:mosque" }
+    },
+    "sensor": {
+      "imsak": { "default": "mdi:food-off" },
+      "fajr": { "default": "mdi:weather-sunset-up" },
+      "sunrise": { "default": "mdi:weather-sunny" },
+      "dhuhr": { "default": "mdi:white-balance-sunny" },
+      "asr": { "default": "mdi:weather-partly-cloudy" },
+      "maghrib": { "default": "mdi:weather-sunset-down" },
+      "isha": { "default": "mdi:weather-night" },
+      "iftar": { "default": "mdi:silverware-fork-knife" },
+      "next_prayer": { "default": "mdi:mosque" },
+      "next_prayer_name": { "default": "mdi:mosque" },
+      "hijri_date": { "default": "mdi:calendar-month" },
+      "qibla": { "default": "mdi:compass" },
+      "timetable": { "default": "mdi:timetable" },
+      "last_update": { "default": "mdi:cloud-refresh" }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Sabahu"
+      },
+      "sunrise": {
+        "name": "Lindja e diellit"
+      },
+      "dhuhr": {
+        "name": "Dreka"
+      },
+      "asr": {
+        "name": "Ikindia"
+      },
+      "maghrib": {
+        "name": "Akshami"
+      },
+      "isha": {
+        "name": "Jacia"
+      },
+      "iftar": {
+        "name": "Iftari"
+      },
+      "next_prayer": {
+        "name": "Namazi i radhës"
+      },
+      "qibla": {
+        "name": "Kibla"
+      },
+      "timetable": {
+        "name": "Takvimi"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Sabahu",
+          "dhuhr": "Dreka",
+          "jumuah": "Xhumaja",
+          "asr": "Ikindia",
+          "maghrib": "Akshami",
+          "isha": "Jacia"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramazani"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Sabahu",
+              "sunrise": "Lindja e diellit",
+              "dhuhr": "Dreka",
+              "asr": "Ikindia",
+              "maghrib": "Akshami",
+              "isha": "Jacia"
+            }
+          }
+        }
+      }
+    }
+  }
+}

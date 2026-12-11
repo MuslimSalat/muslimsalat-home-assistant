@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "ፈጅር"
+      },
+      "sunrise": {
+        "name": "ፀሐይ መውጫ"
+      },
+      "dhuhr": {
+        "name": "ዙህር"
+      },
+      "asr": {
+        "name": "ዐስር"
+      },
+      "maghrib": {
+        "name": "መግሪብ"
+      },
+      "isha": {
+        "name": "ዒሻ"
+      },
+      "iftar": {
+        "name": "ኢፍጣር"
+      },
+      "next_prayer": {
+        "name": "ቀጣዩ ሶላት"
+      },
+      "qibla": {
+        "name": "ቂብላ"
+      },
+      "timetable": {
+        "name": "የጊዜ ሰሌዳ"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "ፈጅር",
+          "dhuhr": "ዙህር",
+          "jumuah": "ጁሙዓ",
+          "asr": "ዐስር",
+          "maghrib": "መግሪብ",
+          "isha": "ዒሻ"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "ረመዳን"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "ፈጅር",
+              "sunrise": "ፀሐይ መውጫ",
+              "dhuhr": "ዙህር",
+              "asr": "ዐስር",
+              "maghrib": "መግሪብ",
+              "isha": "ዒሻ"
+            }
+          }
+        }
+      }
+    }
+  }
+}

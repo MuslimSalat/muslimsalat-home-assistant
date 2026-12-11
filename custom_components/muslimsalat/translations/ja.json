@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "ファジュル"
+      },
+      "sunrise": {
+        "name": "日の出"
+      },
+      "dhuhr": {
+        "name": "ズフル"
+      },
+      "asr": {
+        "name": "アスル"
+      },
+      "maghrib": {
+        "name": "マグリブ"
+      },
+      "isha": {
+        "name": "イシャー"
+      },
+      "iftar": {
+        "name": "イフタール"
+      },
+      "next_prayer": {
+        "name": "次の礼拝"
+      },
+      "qibla": {
+        "name": "キブラ"
+      },
+      "timetable": {
+        "name": "時刻表"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "ファジュル",
+          "dhuhr": "ズフル",
+          "jumuah": "ジュムア",
+          "asr": "アスル",
+          "maghrib": "マグリブ",
+          "isha": "イシャー"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "ラマダーン"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "ファジュル",
+              "sunrise": "日の出",
+              "dhuhr": "ズフル",
+              "asr": "アスル",
+              "maghrib": "マグリブ",
+              "isha": "イシャー"
+            }
+          }
+        }
+      }
+    }
+  }
+}

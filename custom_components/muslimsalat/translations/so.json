@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Subax"
+      },
+      "sunrise": {
+        "name": "Qorrax-soo-bax"
+      },
+      "dhuhr": {
+        "name": "Duhur"
+      },
+      "asr": {
+        "name": "Casar"
+      },
+      "maghrib": {
+        "name": "Maqrib"
+      },
+      "isha": {
+        "name": "Cisho"
+      },
+      "iftar": {
+        "name": "Afur"
+      },
+      "next_prayer": {
+        "name": "Salaadda xigta"
+      },
+      "qibla": {
+        "name": "Qiblo"
+      },
+      "timetable": {
+        "name": "Jadwalka"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "Subax",
+          "dhuhr": "Duhur",
+          "jumuah": "Jimce",
+          "asr": "Casar",
+          "maghrib": "Maqrib",
+          "isha": "Cisho"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramadaan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "Subax",
+              "sunrise": "Qorrax-soo-bax",
+              "dhuhr": "Duhur",
+              "asr": "Casar",
+              "maghrib": "Maqrib",
+              "isha": "Cisho"
+            }
+          }
+        }
+      }
+    }
+  }
+}

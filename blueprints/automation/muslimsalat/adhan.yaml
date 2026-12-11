@@ -1,0 +1,192 @@
+blueprint:
+  name: MuslimSalat - Adhan on your speakers
+  description: >-
+    Plays the adhan on your speakers at each prayer time from the
+    MuslimSalat integration (your local mosque's timetable). Fajr has its own
+    adhan, with "as-salatu khayrun min an-nawm". The recordings are part of the
+    integration and are played from Home Assistant itself, so nothing is
+    streamed from the internet at prayer time. Sunrise and Imsak never get an
+    adhan. In Ramadan the Maghrib adhan is the Iftar adhan.
+  domain: automation
+  author: MuslimSalat
+  source_url: https://github.com/MuslimSalat/muslimsalat-home-assistant/blob/main/blueprints/automation/muslimsalat/adhan.yaml
+  homeassistant:
+    min_version: 2024.10.0
+  input:
+    prayer_event:
+      name: Prayer event
+      description: The "Prayer" event entity of your MuslimSalat place (for example event.london_prayer).
+      selector:
+        entity:
+          filter:
+            - integration: muslimsalat
+              domain: event
+    media_players:
+      name: Speakers
+      description: One or more media players that play the adhan.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: media_player
+              supported_features:
+                - media_player.MediaPlayerEntityFeature.PLAY_MEDIA
+    prayers:
+      name: Prayers
+      description: Which prayers get the adhan.
+      default: [fajr, dhuhr, asr, maghrib, isha]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Fajr
+              value: fajr
+            - label: Dhuhr (Jumu'ah on Friday)
+              value: dhuhr
+            - label: Asr
+              value: asr
+            - label: Maghrib (Iftar in Ramadan)
+              value: maghrib
+            - label: Isha
+              value: isha
+    volume:
+      name: Volume
+      description: The speakers are set to this volume for the adhan.
+      default: 40
+      selector:
+        number:
+          min: 5
+          max: 100
+          step: 5
+          unit_of_measurement: "%"
+          mode: slider
+    restore_volume:
+      name: Put the volume back afterwards
+      description: When the adhan ends (or after 6 minutes), set each speaker back to the volume it had.
+      default: true
+      selector:
+        boolean: {}
+    sound:
+      name: Recordings
+      icon: mdi:music-note
+      collapsed: true
+      input:
+        fajr_adhan:
+          name: Fajr adhan
+          description: >-
+            Fajr's own adhan (default, about 4 minutes). To use the standard
+            adhan at Fajr too, put media-source://muslimsalat/adhan here. Any media
+            address your speakers can play works, such as a file in /media.
+          default: media-source://muslimsalat/adhan_fajr
+          selector:
+            text: {}
+        adhan:
+          name: Adhan for the other prayers
+          description: The standard adhan (default, about 3.5 minutes).
+          default: media-source://muslimsalat/adhan
+          selector:
+            text: {}
+        announce:
+          name: Play as an announcement
+          description: >-
+            For speakers that support announcements (for example Sonos and
+            ESPHome voice devices): pause the music, play the adhan, then resume.
+          default: false
+          selector:
+            boolean: {}
+    only_when:
+      name: Only when
+      icon: mdi:filter
+      collapsed: true
+      input:
+        extra_conditions:
+          name: Conditions
+          description: >-
+            Optional: play only when these are true, for example when someone is
+            home, or not while a "Quiet" helper is on.
+          default: []
+          selector:
+            condition: {}
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input prayer_event
+
+variables:
+  chosen: !input prayers
+  players: !input media_players
+  volume: !input volume
+  restore: !input restore_volume
+  fajr_media: !input fajr_adhan
+  adhan_media: !input adhan
+  announce: !input announce
+  prayer: "{{ trigger.to_state.attributes.event_type | default('') }}"
+  media: "{{ fajr_media if prayer == 'fajr' else adhan_media }}"
+
+conditions:
+  # A new event, at its time: not a restored state after a restart or reload.
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none
+         and trigger.from_state.state != 'unavailable'
+         and trigger.to_state.state not in ['unknown', 'unavailable']
+         and prayer in chosen
+         and (now() - as_datetime(trigger.to_state.state)).total_seconds() | abs < 120 }}
+  - condition: and
+    conditions: !input extra_conditions
+
+actions:
+  - variables:
+      previous: >-
+        {% set ns = namespace(items=[]) %}
+        {% for p in players %}
+          {% set v = state_attr(p, 'volume_level') %}
+          {% if v is number %}{% set ns.items = ns.items + [{'entity_id': p, 'volume': v}] %}{% endif %}
+        {% endfor %}
+        {{ ns.items }}
+  - action: media_player.volume_set
+    target:
+      entity_id: "{{ players }}"
+    data:
+      volume_level: "{{ (volume | float(40)) / 100 }}"
+    continue_on_error: true
+  - if:
+      - condition: template
+        value_template: "{{ announce }}"
+    then:
+      - action: media_player.play_media
+        target:
+          entity_id: "{{ players }}"
+        data:
+          media_content_id: "{{ media }}"
+          media_content_type: music
+          announce: true
+    else:
+      - action: media_player.play_media
+        target:
+          entity_id: "{{ players }}"
+        data:
+          media_content_id: "{{ media }}"
+          media_content_type: music
+  - if:
+      - condition: template
+        value_template: "{{ restore and previous | count > 0 }}"
+    then:
+      - delay:
+          seconds: 10
+      - wait_template: >-
+          {{ players | select('is_state', 'playing') | list | count == 0 }}
+        timeout:
+          minutes: 6
+      - repeat:
+          for_each: "{{ previous }}"
+          sequence:
+            - action: media_player.volume_set
+              target:
+                entity_id: "{{ repeat.item.entity_id }}"
+              data:
+                volume_level: "{{ repeat.item.volume }}"
+              continue_on_error: true

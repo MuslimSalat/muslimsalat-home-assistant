@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "İmsak"
+      },
+      "sunrise": {
+        "name": "Güneş"
+      },
+      "dhuhr": {
+        "name": "Öğle"
+      },
+      "asr": {
+        "name": "İkindi"
+      },
+      "maghrib": {
+        "name": "Akşam"
+      },
+      "isha": {
+        "name": "Yatsı"
+      },
+      "iftar": {
+        "name": "İftar"
+      },
+      "next_prayer": {
+        "name": "Sıradaki vakit"
+      },
+      "qibla": {
+        "name": "Kıble"
+      },
+      "timetable": {
+        "name": "Vakit cetveli"
+      },
+      "next_prayer_name": {
+        "state": {
+          "fajr": "İmsak",
+          "dhuhr": "Öğle",
+          "jumuah": "Cuma",
+          "asr": "İkindi",
+          "maghrib": "Akşam",
+          "isha": "Yatsı"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ramadan": {
+        "name": "Ramazan"
+      }
+    },
+    "event": {
+      "prayer": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fajr": "İmsak",
+              "sunrise": "Güneş",
+              "dhuhr": "Öğle",
+              "asr": "İkindi",
+              "maghrib": "Akşam",
+              "isha": "Yatsı"
+            }
+          }
+        }
+      }
+    }
+  }
+}
