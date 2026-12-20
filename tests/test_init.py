@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 import logging
+import sys
+import threading
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -63,7 +65,8 @@ async def _advance(
     else:
         freezer.move_to(to)
     async_fire_time_changed(hass, dt_util.utcnow())
-    await hass.async_block_till_done()
+    # Scheduled refreshes run as background tasks.
+    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 @pytest.mark.freeze_time(NOW)
@@ -431,3 +434,44 @@ def test_next_month() -> None:
     assert next_month(date(2026, 12, 31)) == date(2027, 1, 1)
     assert next_month(date(2027, 1, 31)) == date(2027, 2, 1)
     assert next_month(date(2027, 2, 1)) == date(2027, 3, 1)
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_time_zone_is_not_read_in_the_event_loop(
+    hass: HomeAssistant, aioclient_mock, config_entry
+) -> None:
+    """ZoneInfo reads a file the first time; that must happen in an executor."""
+    zone = "Pacific/Chatham"  # used by no other test, so not loaded yet
+    raw = load("london_2026-12.json")
+    raw["timezone_name"] = zone
+    aioclient_mock.get(f"{API_BASE}/London/monthly.json", json=raw)
+    ZoneInfo.clear_cache(only_keys=[zone])
+    threads: list[int] = []
+    watching = True
+
+    def audit(event: str, args: tuple[Any, ...]) -> None:
+        if watching and event == "open" and str(args[0]).endswith(zone):
+            threads.append(threading.get_ident())
+
+    sys.addaudithook(audit)  # cannot be removed, so it is switched off below
+    try:
+        await _setup(hass, config_entry)
+    finally:
+        watching = False
+    assert config_entry.runtime_data.data.zone == ZoneInfo(zone)
+    assert threads
+    assert threading.get_ident() not in threads
+
+
+@pytest.mark.freeze_time(NOW)
+@pytest.mark.parametrize("name", ["Not/AZone", "../etc/passwd", "", None])
+async def test_unknown_time_zone_uses_home_assistants(
+    hass: HomeAssistant, aioclient_mock, config_entry, name: str | None
+) -> None:
+    """A zone that cannot be loaded falls back to Home Assistant's own."""
+    raw = load("london_2026-12.json")
+    raw["timezone_name"] = name
+    aioclient_mock.get(f"{API_BASE}/London/monthly.json", json=raw)
+    await _setup(hass, config_entry)
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert str(config_entry.runtime_data.data.zone) == "US/Pacific"

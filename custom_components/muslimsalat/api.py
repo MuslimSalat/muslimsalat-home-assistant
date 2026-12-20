@@ -9,11 +9,10 @@ the user chose one; they are never filled in from a default.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, tzinfo
 import re
 from typing import Any
 from urllib.parse import quote
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import aiohttp
 
@@ -156,19 +155,7 @@ def parse_place(raw: dict[str, Any], query: str) -> Place:
     )
 
 
-def zone_for(name: str, fallback: str) -> ZoneInfo:
-    """The place's zone; the fallback (Home Assistant's zone) if unknown."""
-    for candidate in (name, fallback, "UTC"):
-        if not candidate:
-            continue
-        try:
-            return ZoneInfo(candidate)
-        except (ZoneInfoNotFoundError, ValueError):
-            continue
-    return ZoneInfo("UTC")
-
-
-def parse_days(raw: dict[str, Any], zone: ZoneInfo) -> list[Day]:
+def parse_days(raw: dict[str, Any], zone: tzinfo) -> list[Day]:
     """Turn ``items`` into days. Times are wall-clock times in ``zone``.
 
     Maghrib and Isha can pass midnight far north in summer; a time earlier

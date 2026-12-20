@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, tzinfo
 from typing import TYPE_CHECKING, Any
-from zoneinfo import ZoneInfo
 
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
@@ -26,7 +25,6 @@ from .api import (
     parse_days,
     parse_place,
     place_from_coordinates,
-    zone_for,
 )
 from .const import (
     AUTO,
@@ -72,7 +70,7 @@ class MuslimSalatData:
     """The timetable as the entities see it."""
 
     place: Place
-    zone: ZoneInfo
+    zone: tzinfo
     days: dict[date, Day]
     fetched_at: datetime | None
     offline: bool = False
@@ -182,6 +180,7 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
         )
         self._cache: dict[str, Any] = {}
+        self._zone: tuple[str, tzinfo] | None = None
         self._offline = False
         self._unsub_tick: CALLBACK_TYPE | None = None
         self._last_fired: datetime = dt_util.utcnow()
@@ -223,16 +222,31 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
         else:
             self._cache = {"key": self.settings_key, "months": {}, "place": None}
 
-    def _zone(self) -> ZoneInfo:
-        place = self._cache.get("place") or {}
-        return zone_for(str(place.get("timezone_name") or ""), self.hass.config.time_zone)
+    async def _async_zone(self) -> tzinfo:
+        """The place's time zone, or Home Assistant's while it is not known.
 
-    def _build(self) -> MuslimSalatData | None:
+        Loading a zone reads a file, so Home Assistant's helper does it in an
+        executor; it is loaded again only when the place's zone changes.
+        """
+        name = str((self._cache.get("place") or {}).get("timezone_name") or "")
+        if self._zone is not None and self._zone[0] == name:
+            return self._zone[1]
+        zone: tzinfo | None = None
+        if name:
+            try:
+                zone = await dt_util.async_get_time_zone(name)
+            except (OSError, ValueError):
+                zone = None  # not a zone name at all
+        if zone is None:
+            return dt_util.get_default_time_zone()
+        self._zone = (name, zone)
+        return zone
+
+    def _build(self, zone: tzinfo) -> MuslimSalatData | None:
         raw_place = self._cache.get("place")
         if not raw_place:
             return None
         place = parse_place(raw_place, self.place_query)
-        zone = zone_for(place.timezone, self.hass.config.time_zone)
         days: dict[date, Day] = {}
         for key in sorted(self._cache.get("months", {})):
             for day in parse_days(self._cache["months"][key], zone):
@@ -256,7 +270,8 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             # Home moved, or the options changed: old times do not apply.
             self._cache = {"key": self.settings_key, "months": {}, "place": None}
 
-        today = dt_util.utcnow().astimezone(self._zone()).date()
+        zone = await self._async_zone()
+        today = dt_util.utcnow().astimezone(zone).date()
         wanted = [month_start(today)]
         if (next_month(today) - today).days <= NEXT_MONTH_DAYS:
             wanted.append(next_month(today))
@@ -287,8 +302,10 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             self._cache["months"] = {k: v for k, v in self._cache["months"].items() if k >= keep}
             self._cache["fetched_at"] = dt_util.utcnow().isoformat()
             await self._store.async_save(self._cache)
+            # The answer names the place's zone (not known before the first one).
+            zone = await self._async_zone()
 
-        data = self._build()
+        data = self._build(zone)
 
         if error is None:
             if self._offline:

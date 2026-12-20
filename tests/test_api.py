@@ -23,7 +23,6 @@ from custom_components.muslimsalat.api import (
     parse_hijri,
     parse_place,
     place_from_coordinates,
-    zone_for,
 )
 from custom_components.muslimsalat.const import API_BASE
 
@@ -70,13 +69,6 @@ def test_clean_key_and_place() -> None:
     assert clean_key("short") == ""
     assert clean_key("abc<script>12345") == "abcscript12345"
     assert place_from_coordinates(51.50735, -0.12776) == "51.5074,-0.1278"
-
-
-def test_zone_for() -> None:
-    """Unknown zones fall back to Home Assistant's, then UTC."""
-    assert zone_for("Europe/London", "UTC") == ZoneInfo("Europe/London")
-    assert zone_for("Not/AZone", "Asia/Karachi") == ZoneInfo("Asia/Karachi")
-    assert zone_for("", "") == ZoneInfo("UTC")
 
 
 def test_parse_place_name() -> None:
