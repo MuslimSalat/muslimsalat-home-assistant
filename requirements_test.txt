@@ -3,4 +3,4 @@ pytest-cov
 pytest-timeout
 # The version Home Assistant 2026.10.4 (used by the test harness above) constrains.
 # 10.0.0 removed a function the harness patches. Change it with the harness.
-habluetooth==7.1.2
+habluetooth==10.0.1
