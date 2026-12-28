@@ -11,7 +11,8 @@ from homeassistant.core import HomeAssistant
 from . import MuslimSalatConfigEntry
 from .const import CONF_PLACE
 
-TO_REDACT = {CONF_API_KEY, CONF_PLACE, "latitude", "longitude", "query"}
+# The exact Qibla bearing narrows the position down to a line on the map.
+TO_REDACT = {CONF_API_KEY, CONF_PLACE, "latitude", "longitude", "qibla", "query"}
 
 
 async def async_get_config_entry_diagnostics(
@@ -50,7 +51,8 @@ async def async_get_config_entry_diagnostics(
         "asr_sent": data.asr,
         "fetched_at": data.fetched_at.isoformat() if data.fetched_at else None,
         "offline": data.offline,
-        "last_error": data.last_error,
+        # The type only, in case an error text ever has the position in it.
+        "last_error": data.last_error_type,
         "days_cached": len(data.days),
         "first_day": min(data.days).isoformat(),
         "last_day": data.last_day.isoformat() if data.last_day else None,

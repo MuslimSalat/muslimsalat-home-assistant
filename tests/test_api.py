@@ -80,7 +80,7 @@ def test_parse_place_name() -> None:
     assert place.timezone == "Europe/London"
     assert place.qibla == pytest.approx(118.99)
     assert place.name == "London, UK"
-    assert parse_place({"city": "", "state": "", "country": ""}, "q").name == "q"
+    assert parse_place({"city": "", "state": "", "country": ""}, "q").name == ""
     assert parse_place({"city": "A", "state": "A", "country": "B"}, "q").name == "A, B"
 
 

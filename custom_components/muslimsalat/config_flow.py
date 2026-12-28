@@ -146,6 +146,11 @@ class MuslimSalatConfigFlow(ConfigFlow, domain=DOMAIN):
             return None
         return place_from_coordinates(lat, lng)
 
+    def _title(self, found: Place, mode: str, place: str) -> str:
+        """The city; never the home position when MuslimSalat has no name for it."""
+        fallback = self.hass.config.location_name if mode == LOCATION_HOME else place
+        return found.city or found.name or fallback
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Key, where, and (optionally) method and Asr."""
         errors: dict[str, str] = {}
@@ -205,7 +210,7 @@ class MuslimSalatConfigFlow(ConfigFlow, domain=DOMAIN):
         found, errors = await _check(self.hass, self._input[CONF_API_KEY], place, method, asr)
         if found is None:
             return errors
-        title = found.city or found.name
+        title = self._title(found, mode, place)
         return self.async_create_entry(
             title=title,
             data={
@@ -277,7 +282,7 @@ class MuslimSalatConfigFlow(ConfigFlow, domain=DOMAIN):
                     return self.async_update_reload_and_abort(
                         entry,
                         unique_id=unique_id,
-                        title=found.city or found.name,
+                        title=self._title(found, mode, place),
                         data_updates={
                             CONF_LOCATION_MODE: mode,
                             CONF_PLACE: place if mode == LOCATION_CITY else None,

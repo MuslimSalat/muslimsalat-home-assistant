@@ -165,7 +165,7 @@
       "message": "Could not reach MuslimSalat and no saved timetable covers today: {error}"
     },
     "place_not_found": {
-      "message": "MuslimSalat could not find this place: {error}"
+      "message": "MuslimSalat could not find this place. Change it with Reconfigure."
     }
   },
   "issues": {

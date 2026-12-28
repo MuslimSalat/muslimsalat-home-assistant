@@ -28,7 +28,11 @@ _KEY_RE = re.compile(r"[^A-Za-z0-9_\-]")
 
 
 class MuslimSalatError(Exception):
-    """Base error."""
+    """Base error.
+
+    The text ends up in logs, entity attributes and messages, so it must never
+    have the place in it: that can be the home position.
+    """
 
 
 class MuslimSalatConnectionError(MuslimSalatError):
@@ -72,12 +76,12 @@ class Place:
 
     @property
     def name(self) -> str:
-        """City, state, country without empty parts or repeats."""
+        """City, state, country without empty parts or repeats; may be empty."""
         parts: list[str] = []
         for part in (self.city, self.state, self.country):
             if part and part not in parts:
                 parts.append(part)
-        return ", ".join(parts) or self.query
+        return ", ".join(parts)
 
 
 @dataclass(frozen=True, slots=True)
@@ -235,7 +239,8 @@ class MuslimSalatClient:
                 except ValueError as err:
                     raise MuslimSalatConnectionError("not JSON") from err
         except (TimeoutError, aiohttp.ClientError) as err:
-            raise MuslimSalatConnectionError(str(err) or type(err).__name__) from err
+            # Only the kind of error: the text of some has the address in it.
+            raise MuslimSalatConnectionError(type(err).__name__) from err
 
     async def async_get_times(
         self,
@@ -262,7 +267,7 @@ class MuslimSalatClient:
         if not isinstance(raw, dict):
             raise MuslimSalatConnectionError("unexpected answer")
         if str(raw.get("status_valid")) != "1":
-            raise MuslimSalatPlaceNotFoundError(place)
+            raise MuslimSalatPlaceNotFoundError("place not found")
         if not isinstance(raw.get("items"), list):
             raise MuslimSalatConnectionError("no items")
         return raw

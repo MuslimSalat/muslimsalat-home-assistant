@@ -75,6 +75,7 @@ class MuslimSalatData:
     fetched_at: datetime | None
     offline: bool = False
     last_error: str | None = None
+    last_error_type: str | None = None
     hijri_adjustment: int = 0
     method: str | None = None
     asr: str | None = None
@@ -320,6 +321,7 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             assert data is not None  # _handle_error raises without cached times
             data.offline = True
             data.last_error = str(error)
+            data.last_error_type = type(error).__name__
 
         self._schedule_tick(data)
         return data

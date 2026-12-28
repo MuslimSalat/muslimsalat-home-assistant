@@ -336,8 +336,9 @@ event, trigger on the entity's state, as the blueprint does.)
       custom_components.muslimsalat: debug
   ```
 
-- **Diagnostics:** the integration's menu has **Download diagnostics**. The key and the
-  position are removed from the file.
+- **Diagnostics:** the integration's menu has **Download diagnostics**. The key, the
+  position and the exact Qibla bearing are removed from the file. It still names the
+  city and the time zone.
 
 ## Remove
 

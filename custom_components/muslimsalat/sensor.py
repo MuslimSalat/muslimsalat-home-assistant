@@ -169,7 +169,7 @@ def _timetable_attrs(data: MuslimSalatData, now: datetime) -> dict[str, Any]:
         "timetable_id": data.place.method_id,
         "method": data.method or AUTO,
         "asr": data.asr or AUTO,
-        "place": data.place.name,
+        "place": data.place.name or None,
         "time_zone": data.place.timezone,
     }
 
