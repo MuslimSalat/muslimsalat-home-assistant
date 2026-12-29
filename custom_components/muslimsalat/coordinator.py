@@ -265,6 +265,15 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             asr=self.asr,
         )
 
+    @staticmethod
+    def _wanted_months(zone: tzinfo) -> list[date]:
+        """This month at the place, and next month near the end of this one."""
+        today = dt_util.utcnow().astimezone(zone).date()
+        wanted = [month_start(today)]
+        if (next_month(today) - today).days <= NEXT_MONTH_DAYS:
+            wanted.append(next_month(today))
+        return wanted
+
     async def _async_update_data(self) -> MuslimSalatData:
         """Fetch this month (and next month near its end); fall back to the cache."""
         if self._cache.get("key") != self.settings_key:
@@ -272,14 +281,11 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
             self._cache = {"key": self.settings_key, "months": {}, "place": None}
 
         zone = await self._async_zone()
-        today = dt_util.utcnow().astimezone(zone).date()
-        wanted = [month_start(today)]
-        if (next_month(today) - today).days <= NEXT_MONTH_DAYS:
-            wanted.append(next_month(today))
-
         error: MuslimSalatError | None = None
-        fetched = False
-        for first in wanted:
+        fetched: set[date] = set()
+        # Worked out again after each answer: the first one names the place's
+        # zone, where it can still be last month (or already the next one).
+        while first := next((m for m in self._wanted_months(zone) if m not in fetched), None):
             try:
                 raw = await self.client.async_get_times(
                     self.place_query,
@@ -296,15 +302,15 @@ class MuslimSalatCoordinator(DataUpdateCoordinator[MuslimSalatData]):
                 raw.pop(drop, None)
             self._cache["place"] = raw
             self._cache["months"][first.strftime("%Y-%m")] = {"items": items}
-            fetched = True
+            fetched.add(first)
+            zone = await self._async_zone()
 
         if fetched:
+            today = dt_util.utcnow().astimezone(zone).date()
             keep = (month_start(today) - timedelta(days=1)).strftime("%Y-%m")
             self._cache["months"] = {k: v for k, v in self._cache["months"].items() if k >= keep}
             self._cache["fetched_at"] = dt_util.utcnow().isoformat()
             await self._store.async_save(self._cache)
-            # The answer names the place's zone (not known before the first one).
-            zone = await self._async_zone()
 
         data = self._build(zone)
 

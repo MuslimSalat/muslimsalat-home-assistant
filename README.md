@@ -1,6 +1,6 @@
 # MuslimSalat Prayer Times for Home Assistant
 
-[![HACS custom repository](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS default repository](https://img.shields.io/badge/HACS-default-41BDF5.svg)](https://github.com/hacs/default)
 [![Validate](https://github.com/MuslimSalat/muslimsalat-home-assistant/actions/workflows/validate.yml/badge.svg)](https://github.com/MuslimSalat/muslimsalat-home-assistant/actions/workflows/validate.yml)
 [![Tests](https://github.com/MuslimSalat/muslimsalat-home-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/MuslimSalat/muslimsalat-home-assistant/actions/workflows/tests.yml)
 
@@ -62,18 +62,16 @@ To be fair to the others:
 
 ## Install
 
-You need Home Assistant 2025.2 or later. The brand icon appears from Home Assistant 2026.3.
+You need Home Assistant 2025.3 or later. The brand icon appears from Home Assistant 2026.3.
 
 ### With HACS (recommended)
 
-1. Open HACS, then the three dots (top right), then **Custom repositories**.
-2. Add `https://github.com/MuslimSalat/muslimsalat-home-assistant` with the type **Integration**.
-3. Find **MuslimSalat Prayer Times** in HACS and download it.
-4. Restart Home Assistant.
+1. Open HACS, search for **MuslimSalat Prayer Times** and download it.
+2. Restart Home Assistant.
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MuslimSalat&repository=muslimsalat-home-assistant&category=integration)
 
-(Once the integration is in the HACS default list you can skip steps 1 and 2.)
+If the search does not find it yet, the button above still opens it.
 
 ### By hand
 

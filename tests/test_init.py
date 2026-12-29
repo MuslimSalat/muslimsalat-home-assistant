@@ -475,3 +475,19 @@ async def test_unknown_time_zone_uses_home_assistants(
     await _setup(hass, config_entry)
     assert config_entry.state is ConfigEntryState.LOADED
     assert str(config_entry.runtime_data.data.zone) == "US/Pacific"
+
+
+@pytest.mark.freeze_time("2026-12-31T20:00:00+00:00")
+async def test_new_month_at_home_but_not_at_the_place(
+    hass: HomeAssistant, mock_api, config_entry
+) -> None:
+    """Already January in Auckland, still December in London, whose zone is not known yet."""
+    await hass.config.async_set_time_zone("Pacific/Auckland")
+    await _setup(hass, config_entry)
+    dates = [url.query["date"] for _, url, _, _ in mock_api.mock_calls]
+    assert dates == ["2027-01-01", "2026-12-01"]
+    data = config_entry.runtime_data.data
+    assert data.today() == date(2026, 12, 31)
+    assert data.last_day == date(2027, 1, 31)
+    fajr = _state(hass, "sensor.london_uk_fajr").state
+    assert fajr.startswith("2026-12-31T06:")
